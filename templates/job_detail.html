@@ -1,0 +1,17 @@
+<!-- tested successfully -->
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ job.title }}</h2>
+<div><strong>Company:</strong> {{ job.company }}</div>
+<div><strong>Location:</strong> {{ job.location }}</div>
+<div><strong>Category:</strong> {{ job.category or '—' }}</div>
+<div><strong>Salary:</strong> {{ job.salary }}</div>
+<p>{{ job.description }}</p>
+
+<!-- displays apply button only for authenticated seeker  -->
+{% if current_user.is_authenticated and current_user.role == 'seeker' %}
+  <form method="post" action="{{ url_for('apply_job', job_id=job.id) }}"> <!--calls apply job function in app.py (line 187)-->
+    <button type="submit">Apply</button>
+  </form>
+{% endif %}
+{% endblock %}

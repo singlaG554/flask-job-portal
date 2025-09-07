@@ -1,0 +1,14 @@
+<!-- tested successfully -->
+{% extends "base.html" %}
+{% block content %}
+<h2>My Jobs</h2>
+<ul>
+<!-- if there are jobs, it lists them with title, location, company, and category (if available).
+If no jobs exist, it shows "No jobs posted yet."   -->
+{% for job in jobs %}
+  <li>{{ job.title }} ({{ job.location }}) - {{ job.company }} {% if job.category %}[{{ job.category }}]{% endif %}</li>
+{% else %}
+  <li>No jobs posted yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

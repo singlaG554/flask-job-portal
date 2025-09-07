@@ -1,0 +1,12 @@
+<!-- tested successfully -->
+{% extends "base.html" %}
+{% block content %}
+<h2>All Applications</h2>
+<ul>
+{% for appn in applications %}
+  <li>{{ appn.seeker.username }} applied for {{ appn.job.title }} ({{ appn.job.company }})</li>
+{% else %}
+  <li>No applications yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

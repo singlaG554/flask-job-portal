@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+nav a { margin-right: 10px; }
+#flashes li { list-style: none; padding: 5px; }
+#flashes li.error { background: #fdd; }
+#flashes li.success { background: #dfd; }
+#flashes li.info { background: #ddf; }
+.search-form input { margin-right: 5px; }

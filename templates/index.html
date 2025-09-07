@@ -1,0 +1,33 @@
+<!-- tested successfully
+ uses file base.html -->
+<!-- 
+Begins the content block which matches a placeholder inside base.html.
+Everything between {block content} and {end block} will be injected there.
+-->
+{% extends "base.html" %} 
+{% block content %} <!-- place holder in base.html-->
+<h1>Available Jobs</h1>
+
+<form method="get" class="search-form">
+  <!-- value =..... : is jinja syntax that if value for variable exists, fill input with it, otherwise empty string-->
+  <input type="text" name="q" value="{{ q or '' }}" placeholder="Search title/description">
+  <input type="text" name="location" value="{{ location or '' }}" placeholder="Location">
+  <input type="text" name="company" value="{{ company or '' }}" placeholder="Company">
+  <input type="text" name="category" value="{{ category or '' }}" placeholder="Category">
+  <button type="submit">Filter</button>
+</form>
+
+<ul>
+{% for job in jobs %} <!-- jobs in app.py (line 88) -->
+  <li>
+    <a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a> <!-- url for job_detail.html-->
+    - {{ job.company }} ({{ job.location }})
+    {% if job.category %}
+      [{{ job.category }}]
+    {% endif %}
+  </li>
+{% else %}
+  <li>No jobs found.</li>
+{% endfor %}
+</ul>
+{% endblock %}
